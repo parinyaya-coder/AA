@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "NameEntry": {
+      "title": "Name Entry",
+      "description": "A record of a name saved by a user.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name to be saved."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who saved the name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time the name was saved."
+        }
+      },
+      "required": ["name", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/names/{nameId}": {
+      "schema": "NameEntry",
+      "description": "Collection of names saved by users."
+    }
+  }
+}
